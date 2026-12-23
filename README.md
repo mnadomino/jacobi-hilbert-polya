@@ -1,25 +1,25 @@
 # A Hilbert–Pólya Operator from the Jacobi Theta Kernel
 
+**[Project website](https://mnadomino.github.io/jacobi-hilbert-polya/) · [Interactive proof map](https://mnadomino.github.io/jacobi-hilbert-polya/proof-map.html#proof-node-weil) · [Reader’s guide](https://mnadomino.github.io/jacobi-hilbert-polya/guide.html)**
+
 This project constructs a self-adjoint operator with compact resolvent from translates of a differentiated Jacobi theta function. The construction starts with the kernel, without supplying a list of zeta zeros. Its spectrum first recovers the **signed radii** of the zeros of the completed zeta function in the spectral variable. A zero pair of order *m* contributes *m* independent eigenvectors at each sign.
 
 The distinction between a radius and a zero matters. For a complex parameter *z*, the two numbers ±|*z*| recover the pair ±*z* only when *z* is real. We use [OpenAI’s arithmetic comparison](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) to establish that reality. The resulting spectral identification gives the normalized Fredholm determinant on one even copy and the Weil explicit formula as a Hilbert space trace on both signed copies.
 
 ## Explore the proof
 
-[![Interactive proof map with the Weil explicit formula selected](docs/proof-preview.png)](docs/proof-map.html#proof-node-weil)
+[![Interactive proof map with the Weil explicit formula selected](docs/proof-preview.png)](https://mnadomino.github.io/jacobi-hilbert-polya/proof-map.html#proof-node-weil)
 
 The map connects 18 steps. Purple marks the Jacobi construction, orange marks OpenAI’s arithmetic inputs and green marks the identification and conclusions. Choose a step to see its dependencies and open the corresponding passages in both manuscripts or inspect the Lean declarations. On GitHub Pages, Lean links jump to the declaration line on `main`. Offline they point to local source files with line numbers shown in the panel.
-
-**[Website files](docs/) · [Publishing guide](PUBLISHING.md)**
 
 ## Start here
 
 | Resource | What to look for |
 | --- | --- |
-| **A Simplified Reader’s Guide** · [PDF](docs/paper/jacobi-overview.pdf) · [Interactive guide](docs/guide.html) | Explore the signed radii, eigenvalue counts and prime powers. |
-| **Short paper** · [PDF](docs/paper/hilbert-polya-short-proof.pdf) · [HTML](docs/paper/hilbert-polya-short-proof.html) | The construction and main argument in 14 pages. |
-| **Technical proof** · [PDF](docs/paper/hilbert-polya-technical-proof.pdf) · [HTML](docs/paper/hilbert-polya-technical-proof.html) | The detailed proofs, arithmetic inputs and Lean dependency index in 251 pages. |
-| [Interactive proof map](docs/proof-map.html) | Follow the arithmetic and operator arguments to their joint conclusion. Select a node for both manuscripts and the corresponding Lean source. |
+| **A Simplified Reader’s Guide** · [PDF](https://mnadomino.github.io/jacobi-hilbert-polya/paper/jacobi-overview.pdf) · [Interactive guide](https://mnadomino.github.io/jacobi-hilbert-polya/guide.html) | Explore the signed radii, eigenvalue counts and prime powers. |
+| **Short paper** · [PDF](https://mnadomino.github.io/jacobi-hilbert-polya/paper/hilbert-polya-short-proof.pdf) · [HTML](https://mnadomino.github.io/jacobi-hilbert-polya/paper/hilbert-polya-short-proof.html) | The construction and main argument in 14 pages. |
+| **Technical proof** · [PDF](https://mnadomino.github.io/jacobi-hilbert-polya/paper/hilbert-polya-technical-proof.pdf) · [HTML](https://mnadomino.github.io/jacobi-hilbert-polya/paper/hilbert-polya-technical-proof.html) | The detailed proofs, arithmetic inputs and Lean dependency index in 251 pages. |
+| [Interactive proof map](https://mnadomino.github.io/jacobi-hilbert-polya/proof-map.html) | Follow the arithmetic and operator arguments to their joint conclusion. Select a node for both manuscripts and the corresponding Lean source. |
 | [Literature review](docs/literature-review.md) | How the construction relates to earlier theta quotients, spectral realizations and operator limits. |
 | [Lean project](lean/) · [Main theorem](lean/OpenAIComparisonConcrete.lean) | The formal statement, its proof and the sources needed to build it. |
 | [Kernel summary](docs/audit/kernel-summary.json) · [Proof graph](docs/audit/completed-proof.json) | The recorded dependency audit and its organization into proof milestones. |
