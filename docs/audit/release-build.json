@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-22",
+  "platform": "x86_64-w64-windows-gnu",
+  "lean": "leanprover/lean4:v4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "cache": "Nine pinned dependency checkouts and pre-existing Mathlib cache. No prebuilt project modules.",
+  "input_files": 1348,
+  "inputs_sha256": "dddc7e59f3e52e3762a44f67a462a6c37b97f1c519546a03381a95dd2cfc270d",
+  "input_hash_method": "scripts/check_release.py inputs(), LF-normalized Lean sources, lakefile, toolchain and manifest",
+  "module_counts": {
+    "OAI": 1015,
+    "Spectral": 326,
+    "comparison": 3
+  },
+  "commands": [
+    "lake exe cache get",
+    "lake build OpenAIComparisonConcrete",
+    "lake env lean OpenAIComparisonConcrete.lean",
+    "lake env lean OpenAIIdentificationConstants.lean (HP_GRAPH set)",
+    "lake build Spectral"
+  ],
+  "axiom_reports": [
+    "'OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]",
+    "'OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'HilbertPolya.OpenAIComparison.identification_from_upstream_comparison' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]"
+  ],
+  "graph_sha256": "4fb3699017c877da9fbe45e4c18064f6c5847b3476ca3e5f7d762cd4ffaf5844",
+  "declarations": 136140,
+  "roots": [
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes",
+    "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison"
+  ]
+}

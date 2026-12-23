@@ -1,0 +1,1069 @@
+{
+  "path": "../paper/hilbert-polya-technical-proof.html",
+  "nodes": {
+    "hecke-orders": {
+      "state": "upstream",
+      "obligation": "Hecke orders and residues",
+      "detail": "Logarithmic derivatives of the Hecke factors encode the order at 1 and their residues. Orthogonality of characters later combines these residues into one arithmetic Frobenius class.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_hasResidues",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Hecke",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Hecke.lean#L199",
+      "needs": [],
+      "witnesses": {}
+    },
+    "hecke-residue": {
+      "state": "upstream",
+      "obligation": "Hecke residue formula",
+      "detail": "Evaluate the residue of the Frobenius-side logarithmic derivative from Hecke orders. The classical nonvanishing used here concerns the boundary of the strip.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_residue",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Hecke",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Hecke.lean#L216",
+      "needs": [],
+      "witnesses": {}
+    },
+    "frob-series": {
+      "state": "upstream",
+      "obligation": "Frobenius Dirichlet series",
+      "detail": "Continue the weighted series for an unramified Frobenius class using the Hecke decomposition. The continuation permits poles inside the strip, which are needed for the forward implication.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frobAnalytic",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.FrobHecke",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/FrobHecke.lean#L22",
+      "needs": [
+        "hecke-orders",
+        "hecke-residue"
+      ],
+      "witnesses": {
+        "hecke-orders": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frobAnalytic",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_hasResidues"
+        ],
+        "hecke-residue": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frobAnalytic",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_residue"
+        ]
+      }
+    },
+    "real-nonvanishing": {
+      "state": "upstream",
+      "obligation": "Rational nonvanishing on the real interval",
+      "detail": "A fractional-part integral controls the real zeta function for real arguments in (0,1). This supplies the real-axis input in the residue calculation.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannZeta_real_ne_zero",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.RiemannReal",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Zeta/RiemannReal.lean#L104",
+      "needs": [],
+      "witnesses": {}
+    },
+    "prime-density": {
+      "state": "upstream",
+      "obligation": "Frobenius density and split primes",
+      "detail": "Obtain the fixed-band density and a sufficiently large split prime in the auxiliary logarithmic interval. These are supplied together with the witness field and later used by the upper estimate.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.chebotarev",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.ChebotarevProof",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/ChebotarevProof.lean#L202",
+      "needs": [],
+      "witnesses": {}
+    },
+    "prime-selection": {
+      "state": "upstream",
+      "obligation": "Select a common prime band",
+      "detail": "A nonzero residue creates surplus in a prime sum. Select intervals that retain this excess over a whole band of dilations.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.selects",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Select.Proof",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Select/Proof.lean#L174",
+      "needs": [],
+      "witnesses": {}
+    },
+    "prime-rounding": {
+      "state": "upstream",
+      "obligation": "Round to regular prime scales",
+      "detail": "Replace the selected bands by regular data with the buffer and interval counts required by the comparison. The scale has a prime-power parameter and one core that works across its dilation band.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.round_statement",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Round.Proof",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Round/Proof.lean#L158",
+      "needs": [],
+      "witnesses": {}
+    },
+    "prime-excess": {
+      "state": "upstream",
+      "obligation": "Forward prime excess",
+      "detail": "From failure of the critical-line assertion choose one Galois witness field and density data. For every rational prime, one Galois element and one set of scale parameters give frequent excess.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Theorem.lean#L123",
+      "needs": [
+        "prime-density",
+        "frob-series",
+        "real-nonvanishing",
+        "prime-selection",
+        "prime-rounding"
+      ],
+      "witnesses": {
+        "prime-density": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.chebotarev"
+        ],
+        "frob-series": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frobAnalytic"
+        ],
+        "real-nonvanishing": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.excess_of_zero",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannZeta_real_ne_zero"
+        ],
+        "prime-selection": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.excess_of_zero",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.selects"
+        ],
+        "prime-rounding": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.excess_of_zero",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem.0.OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frequently_of_smoothed",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.round_statement"
+        ]
+      }
+    },
+    "principal-primes": {
+      "state": "upstream",
+      "obligation": "Principal primes of prime norm",
+      "detail": "Produce principal prime ideals of unbounded prime norm. The digit-prime construction needs such an ideal together with usable generators.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.hasPrincipalPrimes",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Principal",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Zeta/Principal.lean#L50",
+      "needs": [],
+      "witnesses": {}
+    },
+    "digit-width": {
+      "state": "upstream",
+      "obligation": "Uniform digit representatives",
+      "detail": "Choose the reduction and bounded representatives of residue classes so the widths track the digit parameter. The digit prime packages these data.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_digit_prime_uniform",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Exists.lean#L78",
+      "needs": [
+        "principal-primes"
+      ],
+      "witnesses": {
+        "principal-primes": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_digit_prime_uniform",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasPrincipalPrimes"
+        ]
+      }
+    },
+    "digit-primes": {
+      "state": "upstream",
+      "obligation": "Digit primes above a threshold",
+      "detail": "In the already chosen number field choose a digit prime above the threshold for geometric gain. Its prime norm is used for the same forward prime-excess assertion.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Digit/Exists.lean#L128",
+      "needs": [
+        "digit-width"
+      ],
+      "witnesses": {
+        "digit-width": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_digit_prime_uniform"
+        ]
+      }
+    },
+    "cold-prices": {
+      "state": "upstream",
+      "obligation": "Cold prices and the product formula",
+      "detail": "Choose a single algebraic-closure price with the product-formula property. Restrict it to the witness field and obtain compatible residue prices for the reduction steps.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Global",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Global.lean#L20",
+      "needs": [],
+      "witnesses": {}
+    },
+    "mask-law": {
+      "state": "upstream",
+      "obligation": "Price of adding and removing masks",
+      "detail": "Instantiate the mask law from the Bose pressure law. It supplies local price inequalities when measurements are inserted or removed.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Mask.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Mask.Theorem",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Mask/Theorem.lean#L15",
+      "needs": [],
+      "witnesses": {}
+    },
+    "pressure-envelope": {
+      "state": "upstream",
+      "obligation": "Local pressure envelope",
+      "detail": "Control local pressure by an envelope satisfying the phase and exchange bounds. The gain law uses this bound to compare the effect of added sensors.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.envelope",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Pressure.Theorem",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Theorem.lean#L25",
+      "needs": [
+        "mask-law"
+      ],
+      "witnesses": {
+        "mask-law": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.envelope",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Mask.law"
+        ]
+      }
+    },
+    "sensor-law": {
+      "state": "upstream",
+      "obligation": "Sensor price law",
+      "detail": "Package the price of a sensor family and the bounds needed to append sensors, use the product formula and pass to the required limits.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensors.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensor.ProductFormula",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Sensor/ProductFormula.lean#L475",
+      "needs": [],
+      "witnesses": {}
+    },
+    "transfer": {
+      "state": "upstream",
+      "obligation": "Transfer of a level-one test",
+      "detail": "Turn the universal algebraic test into the transfer certificate used when installing low sensors on a finite view.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Transfer.transfer",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Transfer.Main",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Transfer/Main.lean#L86",
+      "needs": [],
+      "witnesses": {}
+    },
+    "low-sensors": {
+      "state": "upstream",
+      "obligation": "Install low observations",
+      "detail": "From admissibility construct a family covering the low observations, with a controlled price and certificates for the next installation step.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.LowSensors.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Low.Final",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Low/Final.lean#L85",
+      "needs": [
+        "admissibility"
+      ],
+      "witnesses": {
+        "admissibility": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.LowSensors.law",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Admissible"
+        ]
+      }
+    },
+    "gain-law": {
+      "state": "upstream",
+      "obligation": "Pressure bound for sensor gain",
+      "detail": "Combine perturbation, window and thermal estimates with the envelope and mask laws. The resulting gain law controls the high sensor stage.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.Final",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Gain/Final.lean#L137",
+      "needs": [],
+      "witnesses": {}
+    },
+    "high-sensors": {
+      "state": "upstream",
+      "obligation": "Install high sensors on excess scales",
+      "detail": "Use prime excess and the charged low family to extend coverage to the Galois-conjugated outputs while controlling the added price.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.Bridge",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/High/Bridge.lean#L116",
+      "needs": [],
+      "witnesses": {}
+    },
+    "extraction": {
+      "state": "upstream",
+      "obligation": "Extract the final residue labels",
+      "detail": "Recover the low and high labels after the finite sensor operations. The recovery bounds the residue-price cost of adding the final copies.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.law",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.Final",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Extraction/Final.lean#L120",
+      "needs": [],
+      "witnesses": {}
+    },
+    "upper-bound": {
+      "state": "upstream",
+      "obligation": "Arithmetic upper estimate",
+      "detail": "Combine low and high sensor bounds with extraction. With fixed prices, each admissible example on a sufficiently large excess scale has normalized gain at most 5.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Activation/Theorem.lean#L109",
+      "needs": [
+        "cold-prices",
+        "pressure-envelope",
+        "transfer",
+        "extraction",
+        "gain-law",
+        "high-sensors",
+        "low-sensors",
+        "sensor-law"
+      ],
+      "witnesses": {
+        "cold-prices": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf"
+        ],
+        "pressure-envelope": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.LocalData.envelope"
+        ],
+        "transfer": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Transfer.transfer"
+        ],
+        "extraction": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Extraction.law"
+        ],
+        "gain-law": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Gain.law"
+        ],
+        "high-sensors": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.High.law"
+        ],
+        "low-sensors": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.LowSensors.law"
+        ],
+        "sensor-law": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Sensors.law"
+        ]
+      }
+    },
+    "fan-splitting": {
+      "state": "upstream",
+      "obligation": "Split the geometric fan",
+      "detail": "Build the splitting operation consumed by the digit theorem. It lets the clock construction handle the required family of direction tests.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.splitting",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Reflection.Fan.Theorem",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Reflection/Fan/Theorem.lean#L10",
+      "needs": [],
+      "witnesses": {}
+    },
+    "resonance-pulse": {
+      "state": "upstream",
+      "obligation": "Resonant pulse construction",
+      "detail": "Assemble the propagation and transfer results into the pulse used by the digit clock to produce admissible digit data.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.Pulse",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Resonance/Pulse.lean#L29",
+      "needs": [
+        "fan-splitting",
+        "mask-law"
+      ],
+      "witnesses": {
+        "fan-splitting": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Fan.splitting"
+        ],
+        "mask-law": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Mask.law"
+        ]
+      }
+    },
+    "high-digit-upgrade": {
+      "state": "upstream",
+      "obligation": "Upgrade to high digit positions",
+      "detail": "Use the bit and job theorems to carry certified digit data to the required positions, maintaining the digit theorem's test and size conditions.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.digit",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.Finish",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Upgrade/Finish.lean#L140",
+      "needs": [],
+      "witnesses": {}
+    },
+    "digit-clock": {
+      "state": "upstream",
+      "obligation": "Combine splitting, pulse and upgrade",
+      "detail": "Feed fan splitting and resonance into the clock to obtain the digit circuit theorem used by the gain construction.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.digit",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Digit",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Clock/Digit.lean#L26",
+      "needs": [
+        "high-digit-upgrade"
+      ],
+      "witnesses": {
+        "high-digit-upgrade": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.digit",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.Upgrade.digit"
+        ]
+      }
+    },
+    "digit-circuits": {
+      "state": "upstream",
+      "obligation": "Digit circuits for the fixed prices",
+      "detail": "Instantiate the clock on the fixed digit prime, scale parameters and pair of prices. These circuits are the inputs to the digit-sum assembly.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/UnboundedGain.lean#L23",
+      "needs": [
+        "digit-clock",
+        "resonance-pulse"
+      ],
+      "witnesses": {
+        "digit-clock": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Clock.digit"
+        ],
+        "resonance-pulse": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Resonance.pulse"
+        ]
+      }
+    },
+    "carry-read": {
+      "state": "upstream",
+      "obligation": "Carry and read-cost estimate",
+      "detail": "Control the cost of reading the carry through the digit sequence. The assembly uses this estimate to compare the price of the original and final views.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.exists_carry_readCost_le",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.ExactSequence",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/DigitSum/ExactSequence.lean#L85",
+      "needs": [],
+      "witnesses": {}
+    },
+    "digit-sum": {
+      "state": "upstream",
+      "obligation": "Assemble examples with unbounded gain",
+      "detail": "Turn the supply of digit circuits into finite admissible examples with arbitrarily large target gain at the same size parameter.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.unboundedGain_of_digitCircuits",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.UnboundedGain",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/DigitSum/UnboundedGain.lean#L22",
+      "needs": [
+        "admissibility",
+        "carry-read"
+      ],
+      "witnesses": {
+        "admissibility": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.unboundedGain_of_digitCircuits",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.UnboundedGain",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Admissible"
+        ],
+        "carry-read": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.unboundedGain_of_digitCircuits",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.Attainable.step",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.Successor.0.OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.read_step",
+          "_private.OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.Successor.0.OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.collect_layer",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.exists_carry_readCost_le"
+        ]
+      }
+    },
+    "lower-bound": {
+      "state": "upstream",
+      "obligation": "Geometric lower estimate",
+      "detail": "For fixed prices and a sufficiently large digit prime choose one size parameter. Every target gain is reached by some admissible example eventually on the common scale filter.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/UnboundedGain.lean#L32",
+      "needs": [
+        "digit-circuits",
+        "digit-sum"
+      ],
+      "witnesses": {
+        "digit-circuits": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitCircuits"
+        ],
+        "digit-sum": [
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.DigitSum.unboundedGain_of_digitCircuits"
+        ]
+      }
+    },
+    "admissibility": {
+      "state": "upstream",
+      "obligation": "Shared admissibility conditions",
+      "detail": "Both inequalities refer to the same low-observation budget, width cap, and universal level-one tag test. This permits the example delivered by the lower estimate to be used in the upper estimate.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.Admissible",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.Gain",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Comparison/Gain.lean#L52",
+      "needs": [],
+      "witnesses": {}
+    },
+    "no-excess": {
+      "state": "assembly",
+      "obligation": "Exclude excess on the common filter",
+      "detail": "Take prices from the upper result, the size parameter from the lower result, then choose a gain above the upper cap. The two eventual statements contradict excess at any common scale.",
+      "declaration": "HilbertPolya.OpenAIComparison.eventually_no_excess",
+      "module": "OpenAIComparisonNoExcess",
+      "source": "../../lean/OpenAIComparisonNoExcess.lean",
+      "needs": [
+        "admissibility"
+      ],
+      "witnesses": {
+        "admissibility": [
+          "HilbertPolya.OpenAIComparison.eventually_no_excess",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Admissible"
+        ]
+      }
+    },
+    "critical-line": {
+      "state": "assembly",
+      "obligation": "Derive the critical-line theorem",
+      "detail": "Under failure, choose the digit prime in the witness field and apply the forward statement to its norm. The resulting frequent excess contradicts eventual absence in the very same filter.",
+      "declaration": "HilbertPolya.OpenAIComparison.critical_line_of_inputs",
+      "module": "OpenAIComparisonIdentification",
+      "source": "../../lean/OpenAIComparisonIdentification.lean",
+      "needs": [
+        "no-excess"
+      ],
+      "witnesses": {
+        "no-excess": [
+          "HilbertPolya.OpenAIComparison.critical_line_of_inputs",
+          "HilbertPolya.OpenAIComparison.eventually_no_excess"
+        ]
+      }
+    },
+    "rational": {
+      "state": "upstream",
+      "obligation": "Specialize the derived theorem to the rationals",
+      "detail": "Compare the rational Dedekind continuation with the classical zeta function and locate nontrivial zeros in the strip by boundary nonvanishing and reflection. This is an implication with the newly proved critical-line statement as its premise.",
+      "declaration": "OAI.NumberTheory.ExtendedRiemannHypothesis.CriticalLine.riemannHypothesis",
+      "module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Rational",
+      "source": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Rational.lean#L85",
+      "needs": [],
+      "witnesses": {}
+    },
+    "parameter-change": {
+      "state": "project",
+      "obligation": "Transport to the Xi variable",
+      "detail": "Under the parameter change w = 1/2 + is, real part 1/2 is equivalent to imaginary part zero for s. The equivalence supplies exactly the reality premise of the spectral lemmas.",
+      "declaration": "HilbertPolya.Spectral.Arithmetic.reality_iff",
+      "module": "Spectral.ZetaParameters",
+      "source": "../../lean/Spectral/ZetaParameters.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "reality": {
+      "state": "assembly",
+      "obligation": "Reality of the spectral parameters",
+      "detail": "Apply the rational specialization to the comparison theorem, then the Xi equivalence. Reality enters the spectral identification here.",
+      "declaration": "HilbertPolya.OpenAIComparison.reality_of_inputs",
+      "module": "OpenAIComparisonIdentification",
+      "source": "../../lean/OpenAIComparisonIdentification.lean",
+      "needs": [
+        "critical-line",
+        "parameter-change",
+        "rational"
+      ],
+      "witnesses": {
+        "critical-line": [
+          "HilbertPolya.OpenAIComparison.reality_of_inputs",
+          "HilbertPolya.OpenAIComparison.critical_line_of_inputs"
+        ],
+        "parameter-change": [
+          "HilbertPolya.OpenAIComparison.reality_of_inputs",
+          "HilbertPolya.Spectral.Arithmetic.reality_iff"
+        ],
+        "rational": [
+          "HilbertPolya.OpenAIComparison.reality_of_inputs",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.CriticalLine.riemannHypothesis"
+        ]
+      }
+    },
+    "theta": {
+      "state": "project",
+      "obligation": "Differentiated Jacobi kernel",
+      "detail": "Use the paired Gaussian series to define the even kernel. Its translates supply the arithmetic subspace used to form the quotient.",
+      "declaration": "HilbertPolya.Spectral.Translation.Theta.K",
+      "module": "Spectral.OperatorKernel",
+      "source": "../../lean/Spectral/OperatorKernel.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "kernel-transform": {
+      "state": "project",
+      "obligation": "Mellin transform of the kernel",
+      "detail": "Identify the transform with the completed Xi function, extended to the full spectral variable. This links the analytic zeros to the quotient's root-space calculation.",
+      "declaration": "HilbertPolya.Spectral.Translation.Theta.integral_K_eq_Xi",
+      "module": "Spectral.OperatorEntire",
+      "source": "../../lean/Spectral/OperatorEntire.lean",
+      "needs": [
+        "theta"
+      ],
+      "witnesses": {
+        "theta": [
+          "HilbertPolya.Spectral.Translation.Theta.integral_K_eq_Xi",
+          "HilbertPolya.Spectral.Translation.Theta.K"
+        ]
+      }
+    },
+    "quotient": {
+      "state": "project",
+      "obligation": "Weighted translation quotient",
+      "detail": "Take the ordinary Hilbert quotient by the closed span of translates of the theta kernel. Reflection supplies the even part used for the inverse square.",
+      "declaration": "HilbertPolya.Spectral.Translation.Y",
+      "module": "Spectral.OperatorStart",
+      "source": "../../lean/Spectral/OperatorStart.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "orbit": {
+      "state": "project",
+      "obligation": "Closed orbit and jet conditions",
+      "detail": "Characterize the closed translation span by vanishing jets at the completed zeta parameters. The orders of the jets carry the multiplicity through the quotient.",
+      "declaration": "HilbertPolya.Spectral.Translation.orbit_iff_jets",
+      "module": "Spectral.OperatorOrbit",
+      "source": "../../lean/Spectral/OperatorOrbit.lean",
+      "needs": [
+        "kernel-transform",
+        "quotient"
+      ],
+      "witnesses": {
+        "kernel-transform": [
+          "HilbertPolya.Spectral.Translation.orbit_iff_jets",
+          "HilbertPolya.Spectral.Translation.jets_of_approach",
+          "HilbertPolya.Spectral.Translation.OperatorEdge.edge_lower",
+          "HilbertPolya.Spectral.Translation.diskUnitary_K",
+          "HilbertPolya.Spectral.Translation.fourier_K",
+          "HilbertPolya.Spectral.Translation.Theta.integral_K_eq_Xi"
+        ],
+        "quotient": [
+          "HilbertPolya.Spectral.Translation.orbit_iff_jets",
+          "HilbertPolya.Spectral.Translation.jets_of_approach",
+          "HilbertPolya.Spectral.Translation.Radial.endpoint_obstruction",
+          "HilbertPolya.Spectral.Translation.jet_reduction",
+          "HilbertPolya.Spectral.Translation.residual_inner",
+          "HilbertPolya.Spectral.Translation.diskShift_mem_orbit",
+          "HilbertPolya.Spectral.Translation.Shift.invariant",
+          "HilbertPolya.Spectral.Translation.Y"
+        ]
+      }
+    },
+    "inverse-square": {
+      "state": "project",
+      "obligation": "Convolution inverse square",
+      "detail": "Descend convolution by the integrated theta kernel to the even quotient. The inverse-square calculation preserves the algebraic count for each opposite pair.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorKernelInv.A",
+      "module": "Spectral.OperatorKernelInv",
+      "source": "../../lean/Spectral/OperatorKernelInv.lean",
+      "needs": [
+        "orbit"
+      ],
+      "witnesses": {
+        "orbit": [
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.A",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.preserves_even",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.quotient_eq",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.q_conv",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.v_orbit",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.orbit_distribution",
+          "HilbertPolya.Spectral.Translation.OperatorInvert.inverseG",
+          "HilbertPolya.Spectral.Translation.OperatorInvert.pencilZero",
+          "_private.Spectral.OperatorInvert.0.HilbertPolya.Spectral.Translation.OperatorInvert.pencilZero_ker",
+          "HilbertPolya.Spectral.Translation.OperatorRoots.rootSpace_off",
+          "HilbertPolya.Spectral.Translation.OperatorQuotJets.actualJet",
+          "HilbertPolya.Spectral.Translation.orbit_iff_jets"
+        ]
+      }
+    },
+    "power-convergence": {
+      "state": "project",
+      "obligation": "Convergence of normalized positive powers",
+      "detail": "Use convergence of singular-value cuts against the spectral subspaces of the compact input to obtain an operator-norm limit. The limit depends on the input operator and its adjoint.",
+      "declaration": "HilbertPolya.Spectral.OperatorPowerConvergence.norm_limit",
+      "module": "Spectral.OperatorPowerConvergence",
+      "source": "../../lean/Spectral/OperatorPowerConvergence.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "canonical-limit": {
+      "state": "project",
+      "obligation": "Canonical positive limit",
+      "detail": "Select the norm limit of the positive powers of the arithmetic convolution. Its defining property uses the operator and its Hilbert adjoint.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit",
+      "module": "Spectral.OperatorConditionalIdentification",
+      "source": "../../lean/Spectral/OperatorConditionalIdentification.lean",
+      "needs": [
+        "inverse-square",
+        "power-convergence"
+      ],
+      "witnesses": {
+        "inverse-square": [
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.A"
+        ],
+        "power-convergence": [
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit",
+          "_private.Spectral.OperatorConditionalIdentification.0.HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.exists_limit",
+          "HilbertPolya.Spectral.OperatorPowerConvergence.norm_limit"
+        ]
+      }
+    },
+    "radius-count": {
+      "state": "project",
+      "obligation": "Transfer root orders to positive radii",
+      "detail": "Identify the dimension of each positive limit eigenspace from the difference between consecutive spectral-cut ranks.",
+      "declaration": "HilbertPolya.Spectral.OperatorLimitMultiplicity.eigenspace_count",
+      "module": "Spectral.OperatorLimitMultiplicity",
+      "source": "../../lean/Spectral/OperatorLimitMultiplicity.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "operator-root-orders": {
+      "state": "project",
+      "obligation": "Algebraic orders on the even quotient",
+      "detail": "Match the root blocks of the inverse square to opposite Xi pairs and sum their orders at a common radius.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order",
+      "module": "Spectral.OperatorArithmeticMultiplicity",
+      "source": "../../lean/Spectral/OperatorArithmeticMultiplicity.lean",
+      "needs": [
+        "inverse-square"
+      ],
+      "witnesses": {
+        "inverse-square": [
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order",
+          "HilbertPolya.Spectral.Translation.OperatorKernelInv.A"
+        ]
+      }
+    },
+    "signed-operator": {
+      "state": "project",
+      "obligation": "Signed operator on its domain",
+      "detail": "Use two copies of the positive eigenspaces with coefficients of opposite sign, reciprocals of the positive square roots. The domain requires the weighted squared coefficient sum to be finite.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorSignedDomain.signed",
+      "module": "Spectral.OperatorSignedDomain",
+      "source": "../../lean/Spectral/OperatorSignedDomain.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "paired-xi": {
+      "state": "project",
+      "obligation": "Normalized paired Xi product",
+      "detail": "Form the product over opposite pairs, repeating each by its analytic order. The product equals Xi divided by its value at zero.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.xi_paired_hasProd",
+      "module": "Spectral.XiPairedProduct",
+      "source": "../../lean/Spectral/XiPairedProduct.lean",
+      "needs": [
+        "kernel-transform"
+      ],
+      "witnesses": {
+        "kernel-transform": [
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.xi_paired_hasProd",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.xi_paired_locallyUniform",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.paired_uniform",
+          "HilbertPolya.Spectral.PrimeBands.normalizedCut_uniform",
+          "HilbertPolya.Spectral.PrimeBands.eventually_cut_log",
+          "HilbertPolya.Spectral.PrimeBands.xi_center_nonzero",
+          "HilbertPolya.Spectral.Translation.Theta.Xi_zero_re_pos",
+          "HilbertPolya.Spectral.Translation.Theta.integral_kernel_eq_Xi_zero",
+          "HilbertPolya.Spectral.Translation.Theta.integral_K_eq_Xi_zero",
+          "HilbertPolya.Spectral.Translation.Theta.integral_K_eq_Xi"
+        ]
+      }
+    },
+    "weil-contour": {
+      "state": "project",
+      "obligation": "Weil contour calculation",
+      "detail": "Shift the contour and account for the two poles, the gamma integral and prime powers, with the tail estimates needed for compact smooth tests.",
+      "declaration": "HilbertPolya.Spectral.CompactTrace.explicit_formula_of_contour",
+      "module": "Spectral.CompactCentral",
+      "source": "../../lean/Spectral/CompactCentral.lean",
+      "needs": [],
+      "witnesses": {}
+    },
+    "weil-formula": {
+      "state": "project",
+      "obligation": "Explicit formula for compact smooth tests",
+      "detail": "Identify the analytic sum over the Xi parameters with the arithmetic functional for every test in the stated class.",
+      "declaration": "HilbertPolya.Spectral.CompactTrace.compact_weil",
+      "module": "Spectral.CompactWeil",
+      "source": "../../lean/Spectral/CompactWeil.lean",
+      "needs": [
+        "weil-contour"
+      ],
+      "witnesses": {
+        "weil-contour": [
+          "HilbertPolya.Spectral.CompactTrace.compact_weil",
+          "HilbertPolya.Spectral.CompactTrace.explicit_formula_of_contour"
+        ]
+      }
+    },
+    "spectrum": {
+      "state": "assembly",
+      "obligation": "Full spectrum",
+      "detail": "Reality turns an opposite pair of radii into the same pair of actual parameters. The bounded inverse criterion excludes all other spectral points.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq",
+      "module": "Spectral.OperatorRealSpectrum",
+      "source": "../../lean/Spectral/OperatorRealSpectrum.lean",
+      "needs": [
+        "canonical-limit",
+        "signed-operator",
+        "radius-count",
+        "operator-root-orders"
+      ],
+      "witnesses": {
+        "canonical-limit": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq",
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit"
+        ],
+        "signed-operator": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq",
+          "HilbertPolya.Spectral.Translation.OperatorSignedCounting.HasEigenvalue",
+          "HilbertPolya.Spectral.Translation.OperatorSignedDomain.signed"
+        ],
+        "radius-count": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticIdentification.eigenvalue_iff_labels",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.eigenvalue_iff",
+          "_private.Spectral.OperatorArithmeticSigned.0.HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.positive_spectrum",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticRadiusLink.spectrum_iff",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.OperatorLimitMultiplicity.eigenspace_count"
+        ],
+        "operator-root-orders": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticIdentification.eigenvalue_iff_labels",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.eigenvalue_iff",
+          "_private.Spectral.OperatorArithmeticSigned.0.HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.positive_spectrum",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticRadiusLink.spectrum_iff",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order"
+        ]
+      }
+    },
+    "multiplicities": {
+      "state": "assembly",
+      "obligation": "Exact eigenspace multiplicities",
+      "detail": "With reality, each nonzero modulus has only the two opposite parameters. The radial dimension formula then gives each analytic order separately.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity",
+      "module": "Spectral.OperatorRealSpectrum",
+      "source": "../../lean/Spectral/OperatorRealSpectrum.lean",
+      "needs": [
+        "canonical-limit",
+        "signed-operator",
+        "radius-count",
+        "operator-root-orders"
+      ],
+      "witnesses": {
+        "canonical-limit": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity",
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit"
+        ],
+        "signed-operator": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity",
+          "HilbertPolya.Spectral.Translation.OperatorSignedCounting.multiplicity",
+          "HilbertPolya.Spectral.Translation.OperatorSignedDomain.signed"
+        ],
+        "radius-count": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticIdentification.radius_card",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.multiplicities",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.OperatorLimitMultiplicity.eigenspace_count"
+        ],
+        "operator-root-orders": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticIdentification.radius_card",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticSigned.multiplicities",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order"
+        ]
+      }
+    },
+    "determinant": {
+      "state": "assembly",
+      "obligation": "Fredholm determinant on one copy",
+      "detail": "Reality matches each positive-limit factor with its paired Xi factor. Trace-class approximation gives the normalized Fredholm determinant.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant",
+      "module": "Spectral.OperatorRealDeterminant",
+      "source": "../../lean/Spectral/OperatorRealDeterminant.lean",
+      "needs": [
+        "canonical-limit",
+        "paired-xi",
+        "radius-count",
+        "operator-root-orders"
+      ],
+      "witnesses": {
+        "canonical-limit": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant",
+          "_private.Spectral.OperatorRealDeterminant.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.Limit",
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit"
+        ],
+        "paired-xi": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant",
+          "_private.Spectral.OperatorRealDeterminant.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.product",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.xi_paired_hasProd"
+        ],
+        "radius-count": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant",
+          "_private.Spectral.OperatorRealDeterminant.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.limitSummable",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limit_summable",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitIndex",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber._proof_6",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.OperatorLimitMultiplicity.eigenspace_count"
+        ],
+        "operator-root-orders": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant",
+          "_private.Spectral.OperatorRealDeterminant.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.limitSummable",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limit_summable",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitIndex",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber._proof_6",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order"
+        ]
+      }
+    },
+    "trace": {
+      "state": "assembly",
+      "obligation": "Full arithmetic trace on both copies",
+      "detail": "Reindex the absolutely summable signed eigenbasis trace using reality and the order formula. Apply the compact-test Weil formula to obtain the arithmetic value.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+      "module": "Spectral.OperatorRealTrace",
+      "source": "../../lean/Spectral/OperatorRealTrace.lean",
+      "needs": [
+        "weil-formula",
+        "canonical-limit",
+        "signed-operator",
+        "radius-count",
+        "operator-root-orders"
+      ],
+      "witnesses": {
+        "weil-formula": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+          "HilbertPolya.Spectral.CompactTrace.compact_weil"
+        ],
+        "canonical-limit": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+          "HilbertPolya.Spectral.Translation.OperatorConditionalIdentification.canonicalLimit"
+        ],
+        "signed-operator": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticTrace.realize",
+          "HilbertPolya.Spectral.Translation.OperatorSignedDomain.signed"
+        ],
+        "radius-count": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+          "_private.Spectral.OperatorRealTrace.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.label_value",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitIndex",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber._proof_6",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.OperatorLimitMultiplicity.eigenspace_count"
+        ],
+        "operator-root-orders": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace",
+          "_private.Spectral.OperatorRealTrace.0.HilbertPolya.Spectral.Translation.OperatorRealSpectrum.label_value",
+          "HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitIndex",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber",
+          "_private.Spectral.OperatorXiDeterminant.0.HilbertPolya.Spectral.Translation.OperatorXiDeterminant.limitFiber._proof_6",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.eigenspace_finrank",
+          "HilbertPolya.Spectral.Translation.OperatorArithmeticMultiplicity.root_order"
+        ]
+      }
+    },
+    "operator-identification": {
+      "state": "assembly",
+      "obligation": "Identify the operator from reality",
+      "detail": "Combine the four spectral conclusions under one reality hypothesis on the same canonical operator.",
+      "declaration": "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+      "module": "Spectral.OperatorRealIdentification",
+      "source": "../../lean/Spectral/OperatorRealIdentification.lean",
+      "needs": [
+        "determinant",
+        "multiplicities",
+        "spectrum",
+        "trace"
+      ],
+      "witnesses": {
+        "determinant": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.determinant"
+        ],
+        "multiplicities": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.multiplicity"
+        ],
+        "spectrum": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.spectrum_eq"
+        ],
+        "trace": [
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.trace"
+        ]
+      }
+    },
+    "four-input-bridge": {
+      "state": "assembly",
+      "obligation": "Compose arithmetic and operator arguments",
+      "detail": "Feed the reality theorem from the four arithmetic inputs into the existing operator identification. This is where the proofs join.",
+      "declaration": "HilbertPolya.OpenAIComparison.identification_of_inputs",
+      "module": "OpenAIComparisonIdentification",
+      "source": "../../lean/OpenAIComparisonIdentification.lean",
+      "needs": [
+        "reality",
+        "operator-identification"
+      ],
+      "witnesses": {
+        "reality": [
+          "HilbertPolya.OpenAIComparison.identification_of_inputs",
+          "HilbertPolya.OpenAIComparison.reality_of_inputs"
+        ],
+        "operator-identification": [
+          "HilbertPolya.OpenAIComparison.identification_of_inputs",
+          "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real"
+        ]
+      }
+    },
+    "checked-identification": {
+      "state": "assembly",
+      "obligation": "Closed Hilbert–Pólya identification",
+      "detail": "Instantiate the four-input bridge with the pinned concrete proofs. The closed theorem gives the full spectrum, exact orders, normalized determinant and full trace.",
+      "declaration": "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+      "module": "OpenAIComparisonConcrete",
+      "source": "../../lean/OpenAIComparisonConcrete.lean",
+      "needs": [
+        "four-input-bridge",
+        "upper-bound",
+        "lower-bound",
+        "digit-primes",
+        "prime-excess"
+      ],
+      "witnesses": {
+        "four-input-bridge": [
+          "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+          "HilbertPolya.OpenAIComparison.identification_of_inputs"
+        ],
+        "upper-bound": [
+          "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound"
+        ],
+        "lower-bound": [
+          "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound"
+        ],
+        "digit-primes": [
+          "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes"
+        ],
+        "prime-excess": [
+          "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison",
+          "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget"
+        ]
+      }
+    }
+  },
+  "root": "checked-identification",
+  "bindings": {
+    "no-excess": [
+      "upper-bound",
+      "lower-bound"
+    ],
+    "critical-line": [
+      "prime-excess",
+      "digit-primes"
+    ],
+    "spectrum": [
+      "reality"
+    ],
+    "multiplicities": [
+      "reality"
+    ],
+    "determinant": [
+      "reality"
+    ],
+    "trace": [
+      "reality"
+    ]
+  },
+  "graph_sha256": "4fb3699017c877da9fbe45e4c18064f6c5847b3476ca3e5f7d762cd4ffaf5844",
+  "declarations": 136140,
+  "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+}

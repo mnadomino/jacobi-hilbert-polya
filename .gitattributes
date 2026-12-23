@@ -1,0 +1,10 @@
+*.lean -text
+*.html -text
+*.pdf binary
+*.png binary
+*.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf

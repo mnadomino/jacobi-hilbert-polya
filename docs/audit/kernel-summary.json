@@ -1,0 +1,81 @@
+{
+  "sha256": "4fb3699017c877da9fbe45e4c18064f6c5847b3476ca3e5f7d762cd4ffaf5844",
+  "declarations": 136140,
+  "roots": {
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget": {
+      "declarations": 101321,
+      "modules": 3006,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "required": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.frobAnalytic",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.round_statement",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.selects"
+      ],
+      "analytic_name_hits": [
+        "Complex.ofReal_ne_zero",
+        "ENNReal.ofReal_ne_zero_iff",
+        "MeasureTheory.measureReal_ne_zero_iff",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_residue",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannZeta_real_ne_zero",
+        "OAI.NumberTheory.Transcendence.Arith.CFT.Hecke.L_order_proof"
+      ]
+    },
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes": {
+      "declarations": 86923,
+      "modules": 2622,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "required": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.hasPrincipalPrimes"
+      ],
+      "analytic_name_hits": [
+        "Complex.ofReal_ne_zero",
+        "OAI.NumberTheory.Transcendence.Arith.CFT.Hecke.L_order_proof"
+      ]
+    },
+    "HilbertPolya.OpenAIComparison.identification_from_upstream_comparison": {
+      "declarations": 136140,
+      "modules": 4338,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "required": [
+        "HilbertPolya.OpenAIComparison.critical_line_of_inputs",
+        "HilbertPolya.Spectral.Translation.OperatorRealSpectrum.identification_of_real",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.CriticalLine.riemannHypothesis",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.primeTarget",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.arithmeticBound",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.gainLowerBound",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.hasDigitPrimes"
+      ],
+      "analytic_name_hits": [
+        "Complex.ofReal_ne_zero",
+        "DirichletCharacter.LFunction_ne_zero_of_one_le_re",
+        "ENNReal.ofReal_ne_zero_iff",
+        "EReal.toENNReal_ne_zero_iff",
+        "HilbertPolya.OpenAIComparison.critical_line_of_inputs",
+        "MeasureTheory.measureReal_ne_zero_iff",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.CriticalLine.riemannHypothesis",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.hecke_residue",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.nontrivial_zero_in_strip",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannZeta_real_ne_zero",
+        "OAI.NumberTheory.Transcendence.Arith.CFT.Hecke.L_order_proof",
+        "RiemannHypothesis",
+        "riemannZeta_ne_zero_of_one_le_re"
+      ]
+    }
+  },
+  "source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "lean": "leanprover/lean4:v4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "graph": "identification.jsonl"
+}
